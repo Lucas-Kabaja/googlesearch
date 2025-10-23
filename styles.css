@@ -1,0 +1,186 @@
+/* --- reset / base --- */
+* { box-sizing: border-box; }
+html,body {
+  height: 100%;
+  margin: 0;
+  font-family: "Arial", "Helvetica", sans-serif;
+  color: #202124;
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* container to center main content vertically/horizontally */
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  position: relative;
+}
+
+/* top-right links (Image Search / Advanced Search / Back link) */
+a {
+  text-decoration: none;
+  color: #1a73e8;
+  font-size: 14px;
+}
+.top-links {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  z-index: 10;
+}
+
+/* If the user didn't wrap links in a .top-links container, try to style the first two anchors as header links:
+   This is defensive - the preferred approach is to put links in a container with class="top-links" */
+body > a:nth-of-type(1),
+body > a:nth-of-type(2) {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  transform: translateX(-0%); /* fallback; actual .top-links is preferred */
+}
+
+/* main form area - make it visually similar to Google */
+.main-search {
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  padding-top: 40px;
+}
+
+/* Generic style for text inputs on search / image pages: centered, pill shape */
+form[action*="google.com/search"] input[type="text"],
+form[action*="images.google.com/search"] input[type="text"] {
+  width: min(90%, 640px);
+  max-width: 80vw;
+  display: block;
+  margin: 0 auto;
+  padding: 14px 20px;
+  font-size: 18px;
+  border: 1px solid #dadce0;
+  border-radius: 999px; /* fully rounded like Google */
+  outline: none;
+  box-shadow: 0 1px 6px rgba(32,33,36,0.08);
+  transition: box-shadow 0.12s ease, border-color 0.12s ease;
+}
+
+/* focus for input */
+form[action*="google.com/search"] input[type="text"]:focus,
+form[action*="images.google.com/search"] input[type="text"]:focus {
+  border-color: #c6dafc;
+  box-shadow: 0 4px 18px rgba(26,115,232,0.12);
+}
+
+/* center submit buttons beneath the search bar */
+form[action*="google.com/search"] input[type="submit"],
+form[action*="images.google.com/search"] input[type="submit"],
+form[action*="advanced_search"] input[type="submit"] {
+  display: inline-block;
+  margin: 18px auto 0;
+  padding: 10px 16px;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 4px;
+  cursor: pointer;
+  border: 1px solid #dadce0;
+  background: #f8f9fa;
+  color: #3c4043;
+  box-shadow: 0 1px 1px rgba(0,0,0,0.05);
+}
+
+/* subtle hover */
+form[action*="google.com/search"] input[type="submit"]:hover,
+form[action*="images.google.com/search"] input[type="submit"]:hover,
+form[action*="advanced_search"] input[type="submit"]:hover {
+  box-shadow: 0 2px 6px rgba(32,33,36,0.12);
+  transform: translateY(-1px);
+}
+
+/* "I'm Feeling Lucky" - style if present (either input.btnI or .lucky) */
+input[name="btnI"],
+button.btnI,
+input.lucky,
+button.lucky {
+  margin-left: 8px;
+  background: #fff;
+  border: 1px solid #dadce0;
+  padding: 10px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Advanced Search page specifics:
+   - Use the form action to target advanced search
+   - Stack fields vertically and left-align text fields (mimic Google Advanced Search layout) */
+form[action*="advanced_search"] {
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: left; /* fields left-aligned */
+  padding: 12px 0 0;
+}
+
+/* Make each advanced field block-level and vertically stacked */
+form[action*="advanced_search"] input[type="text"] {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  padding: 10px 12px;
+  margin: 8px 0 16px 0;
+  font-size: 15px;
+  border: 1px solid #dadce0;
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* labels for advanced search: if user has plain text before inputs, style them */
+form[action*="advanced_search"] label,
+form[action*="advanced_search"] p {
+  margin: 10px 0 6px;
+  font-size: 14px;
+  color: #5f6368;
+}
+
+/* advanced search button: blue with white text */
+form[action*="advanced_search"] input[type="submit"] {
+  background: #1a73e8;
+  color: #fff;
+  border: 1px solid #1a73e8;
+  padding: 10px 16px;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(26,115,232,0.2);
+}
+
+/* If there's a container or small helper text under the main search, keep it subtle */
+.helper {
+  margin-top: 18px;
+  color: #5f6368;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* small-screen adjustments */
+@media (max-width: 480px) {
+  .top-links { right: 12px; gap: 10px; font-size: 13px; }
+  form[action*="google.com/search"] input[type="text"],
+  form[action*="images.google.com/search"] input[type="text"] {
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+  form[action*="advanced_search"] input[type="text"] {
+    font-size: 14px;
+  }
+}
+
+/* Accessibility: focus ring on links and buttons */
+a:focus, input:focus, button:focus {
+  outline: 3px solid rgba(26,115,232,0.18);
+  outline-offset: 2px;
+}
+
